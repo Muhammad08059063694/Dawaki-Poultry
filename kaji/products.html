@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products - Dawaki Poultry & Foods</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .filter-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            border: 1px solid var(--secondary-color);
+            background: white;
+            color: var(--secondary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none;">
+                    <i class="fas fa-drumstick-bite"></i> Dawaki Poultry
+                </a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="ordering.html">Ordering & Delivery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <h1 class="section-title">Our Products</h1>
+
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('Live Chickens')">Live Chickens</button>
+            <button class="filter-btn" onclick="filterProducts('Processed')">Processed (Seruwa)</button>
+            <button class="filter-btn" onclick="filterProducts('Frozen Cuts')">Frozen Cuts</button>
+        </div>
+
+        <div class="product-grid" id="product-list">
+            <!-- Products injected here -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Dawaki Poultry</h3>
+                <p>Providing healthy and affordable chicken products to Nigerian families.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +234 8059063694</li>
+                    <li><i class="fas fa-envelope"></i> msinyass@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Suleja,Abuja, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Dawaki Poultry & Foods. All Rights Reserved.
+            <!DOCTYPE html>
+            <html lang="en">
+
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Our Products - Dawaki Poultry & Foods</title>
+                <link rel="stylesheet" href="css/styles.css">
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                <style>
+                    .filter-container {
+                        text-align: center;
+                        margin-bottom: 2rem;
+                    }
+
+                    .filter-btn {
+                        padding: 0.5rem 1.5rem;
+                        margin: 0 0.5rem;
+                        border: 1px solid var(--secondary-color);
+                        background: white;
+                        color: var(--secondary-color);
+                        border-radius: 20px;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                    }
+
+                    .filter-btn.active,
+                    .filter-btn:hover {
+                        background: var(--secondary-color);
+                        color: white;
+                    }
+                </style>
+            </head>
+
+            <body>
+
+                <!-- Header -->
+                <header>
+                    <div class="navbar">
+                        <div class="logo">
+                            <a href="index.html"
+                                style="display: flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none;">
+                                <i class="fas fa-drumstick-bite"></i> Dawaki Poultry
+                            </a>
+                        </div>
+                        <div class="menu-toggle" id="mobile-menu">
+                            <i class="fas fa-bars"></i>
+                        </div>
+                        <ul class="nav-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="products.html" class="active">Products</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="ordering.html">Ordering & Delivery</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                        <div class="nav-icons">
+                            <div class="cart-icon" onclick="toggleCart()">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-count" id="cart-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="section">
+                    <h1 class="section-title">Our Products</h1>
+
+                    <div class="filter-container">
+                        <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+                        <button class="filter-btn" onclick="filterProducts('Live Chickens')">Live Chickens</button>
+                        <button class="filter-btn" onclick="filterProducts('Processed')">Processed (Seruwa)</button>
+                        <button class="filter-btn" onclick="filterProducts('Frozen Cuts')">Frozen Cuts</button>
+                    </div>
+
+                    <div class="product-grid" id="product-list">
+                        <!-- Products injected here -->
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer>
+                    <div class="footer-content">
+                        <div class="footer-col">
+                            <h3>Dawaki Poultry</h3>
+                            <p>Providing healthy and affordable chicken products to Nigerian families.</p>
+                        </div>
+                        <div class="footer-col">
+                            <h3>Quick Links</h3>
+                            <ul>
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="products.html">Shop</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-col">
+                            <h3>Contact Us</h3>
+                            <ul>
+                                <li><i class="fas fa-phone"></i> +234 8059063694</li>
+                                <li><i class="fas fa-envelope"></i> msinyass@gmail.com</li>
+                                <li><i class="fas fa-map-marker-alt"></i> Suleja,Abuja, Nigeria</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="copyright">
+                        &copy; 2025 Dawaki Poultry & Foods. All Rights Reserved.
+                    </div>
+                </footer>
+
+                <script src="js/data.js"></script>
+                <script src="js/db.js"></script>
+                <script src="js/main.js"></script>
+                <script>
+                    const productContainer = document.getElementById('product-list');
+                    const filterBtns = document.querySelectorAll('.filter-btn');
+
+                    // Get products from DB
+                    const allProducts = db.getProducts();
+
+                    function renderProducts(category) {
+                        productContainer.innerHTML = '';
+                        const filtered = category === 'all'
+                            ? allProducts
+                            : allProducts.filter(p => p.category === category);
+
+                        if (filtered.length === 0) {
+                            productContainer.innerHTML = '<p style="text-align:center; width:100%;">No products found in this category.</p>';
+                            return;
+                        }
+
+                        filtered.forEach(product => {
+                            const card = document.createElement('div');
+                            card.className = 'product-card';
+                            card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">${product.description}</p>
+                        <div class="product-price">₦${product.price.toLocaleString()} <span style="font-size: 0.8rem; color: #666; font-weight: normal;">/ ${product.unit}</span></div>
+                        <div class="product-actions">
+                            <button class="btn btn-full" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                            productContainer.appendChild(card);
+                        });
+                    }
+
+                    function filterProducts(category) {
+                        // Update active button
+                        filterBtns.forEach(btn => {
+                            // Simple matching logic
+                            if (btn.textContent === 'All' && category === 'all') {
+                                btn.classList.add('active');
+                            } else if (btn.textContent.includes(category) && category !== 'all') {
+                                btn.classList.add('active');
+                            } else {
+                                btn.classList.remove('active');
+                            }
+                        });
+
+                        // Fallback if the above logic misses (e.g. exact match on text content)
+                        // Actually, let's just use the clicked element if available
+                        if (event && event.target) {
+                            filterBtns.forEach(b => b.classList.remove('active'));
+                            event.target.classList.add('active');
+                        }
+
+                        renderProducts(category);
+                    }
+
+                    // Initial render
+                    renderProducts('all');
+                </script>
+            </body>
+
+            </html>

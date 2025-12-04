@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dawaki Poultry & Foods</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none;">
+                    <i class="fas fa-drumstick-bite"></i> Dawaki Poultry
+                </a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="ordering.html">Ordering & Delivery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="index.html" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="section">
+        <div class="dashboard-container">
+            <div class="dashboard-sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>John Doe</h3>
+                    <p>john.doe@example.com</p>
+                </div>
+                <ul class="dashboard-menu">
+                    <li><a href="#" class="active" data-target="overview"><i class="fas fa-tachometer-alt"></i>
+                            Overview</a></li>
+                    <li><a href="#" data-target="orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="#" data-target="settings"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                    <li><a href="#" data-target="addresses"><i class="fas fa-map-marker-alt"></i> Addresses</a></li>
+                    <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+            <div class="dashboard-content">
+
+                <!-- Overview Tab -->
+                <div id="overview" class="tab-content active">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">My Dashboard</h2>
+
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #e3f2fd; color: #1976d2;">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>12</h3>
+                                <p>Total Orders</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #e8f5e9; color: #2e7d32;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>8</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #fff3e0; color: #f57c00;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>1</h3>
+                                <p>Pending</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders">
+                        <h3>Recent Orders</h3>
+                        <div class="table-responsive">
+                            <table class="order-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD-2458</td>
+                                        <td>Nov 28, 2025</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td>₦15,000</td>
+                                        <td><button class="btn-sm" onclick="viewOrder('ORD-2458')">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-2450</td>
+                                        <td>Nov 15, 2025</td>
+                                        <td><span class="status-badge status-completed">Delivered</span></td>
+                                        <td>₦8,500</td>
+                                        <td><button class="btn-sm" onclick="viewOrder('ORD-2450')">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="orders" class="tab-content">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">My Orders</h2>
+                    <div class="recent-orders">
+                        <div class="table-responsive">
+                            <table class="order-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD-2458</td>
+                                        <td>Nov 28, 2025</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td>₦15,000</td>
+                                        <td><button class="btn-sm" onclick="viewOrder('ORD-2458')">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-2450</td>
+                                        <td>Nov 15, 2025</td>
+                                        <td><span class="status-badge status-completed">Delivered</span></td>
+                                        <td>₦8,500</td>
+                                        <td><button class="btn-sm" onclick="viewOrder('ORD-2450')">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-2432</td>
+                                        <td>Nov 02, 2025</td>
+                                        <td><span class="status-badge status-completed">Delivered</span></td>
+                                        <td>₦22,000</td>
+                                        <td><button class="btn-sm" onclick="viewOrder('ORD-2432')">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-2401</td>
+                                        <td>Oct 25, 2025</td>
+                                        <td><span class="status-badge status-completed">Delivered</span></td>
+                                        <td>₦12,500</td>
+                                        <td><button class="btn-sm" onclick="viewOrder('ORD-2401')">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Settings Tab -->
+                <div id="settings" class="tab-content">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Profile Settings</h2>
+
+                    <div class="auth-container" style="margin: 0; max-width: 100%; box-shadow: none; padding: 0;">
+                        <div class="profile-upload-section"
+                            style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                            <div style="position: relative; width: 100px; height: 100px;">
+                                <img id="profile-preview" src="#" alt="Profile Preview"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: none; border: 2px solid var(--primary-color);">
+                                <div id="profile-icon"
+                                    style="width: 100%; height: 100%; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #ccc;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <label for="profile-image"
+                                    style="position: absolute; bottom: 0; right: 0; background: var(--primary-color); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-camera" style="font-size: 0.8rem;"></i>
+                                </label>
+                                <input type="file" id="profile-image" accept="image/*" style="display: none;">
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 0.25rem;">Profile Photo</h3>
+                                <p style="font-size: 0.9rem; color: #666;">Allowed *.jpeg, *.jpg, *.png, *.gif</p>
+                            </div>
+                        </div>
+
+                        <form id="settings-form" class="auth-form">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label for="first-name">First Name</label>
+                                    <input type="text" id="first-name" value="John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name</label>
+                                    <input type="text" id="last-name" value="Doe" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="john.doe@example.com" readonly
+                                    style="background-color: #f9f9f9; cursor: not-allowed;">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" value="+234 800 123 4567" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">New Password (leave blank to keep current)</label>
+                                <input type="password" id="password" placeholder="********">
+                            </div>
+                    </div>
+                </div>
+            </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section class="section">
+                <div class="dashboard-container">
+                    <div class="dashboard-sidebar">
+                        <div class="user-profile">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>John Doe</h3>
+                            <p>john.doe@example.com</p>
+                        </div>
+                        <ul class="dashboard-menu">
+                            <li><a href="#" class="active" data-target="overview"><i class="fas fa-tachometer-alt"></i>
+                                    Overview</a></li>
+                            <li><a href="#" data-target="orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                            <li><a href="#" data-target="settings"><i class="fas fa-user-cog"></i> Profile Settings</a>
+                            </li>
+                            <li><a href="#" data-target="addresses"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+                            </li>
+                            <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                    <div class="dashboard-content">
+
+                        <!-- Overview Tab -->
+                        <div id="overview" class="tab-content active">
+                            <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">My Dashboard</h2>
+
+                            <div class="dashboard-stats">
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background-color: #e3f2fd; color: #1976d2;">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>12</h3>
+                                        <p>Total Orders</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background-color: #e8f5e9; color: #2e7d32;">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>8</h3>
+                                        <p>Completed</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background-color: #fff3e0; color: #f57c00;">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>1</h3>
+                                        <p>Pending</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="recent-orders">
+                                <h3>Recent Orders</h3>
+                                <div class="table-responsive">
+                                    <table class="order-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Total</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>#ORD-2458</td>
+                                                <td>Nov 28, 2025</td>
+                                                <td><span class="status-badge status-pending">Pending</span></td>
+                                                <td>₦15,000</td>
+                                                <td><button class="btn-sm" onclick="viewOrder('ORD-2458')">View</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#ORD-2450</td>
+                                                <td>Nov 15, 2025</td>
+                                                <td><span class="status-badge status-completed">Delivered</span></td>
+                                                <td>₦8,500</td>
+                                                <td><button class="btn-sm" onclick="viewOrder('ORD-2450')">View</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Orders Tab -->
+                        <div id="orders" class="tab-content">
+                            <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">My Orders</h2>
+                            <div class="recent-orders">
+                                <div class="table-responsive">
+                                    <table class="order-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Total</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>#ORD-2458</td>
+                                                <td>Nov 28, 2025</td>
+                                                <td><span class="status-badge status-pending">Pending</span></td>
+                                                <td>₦15,000</td>
+                                                <td><button class="btn-sm" onclick="viewOrder('ORD-2458')">View</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#ORD-2450</td>
+                                                <td>Nov 15, 2025</td>
+                                                <td><span class="status-badge status-completed">Delivered</span></td>
+                                                <td>₦8,500</td>
+                                                <td><button class="btn-sm" onclick="viewOrder('ORD-2450')">View</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#ORD-2432</td>
+                                                <td>Nov 02, 2025</td>
+                                                <td><span class="status-badge status-completed">Delivered</span></td>
+                                                <td>₦22,000</td>
+                                                <td><button class="btn-sm" onclick="viewOrder('ORD-2432')">View</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#ORD-2401</td>
+                                                <td>Oct 25, 2025</td>
+                                                <td><span class="status-badge status-completed">Delivered</span></td>
+                                                <td>₦12,500</td>
+                                                <td><button class="btn-sm" onclick="viewOrder('ORD-2401')">View</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profile Settings Tab -->
+                        <div id="settings" class="tab-content">
+                            <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Profile Settings
+                            </h2>
+
+                            <div class="auth-container"
+                                style="margin: 0; max-width: 100%; box-shadow: none; padding: 0;">
+                                <div class="profile-upload-section"
+                                    style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div style="position: relative; width: 100px; height: 100px;">
+                                        <img id="profile-preview" src="#" alt="Profile Preview"
+                                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: none; border: 2px solid var(--primary-color);">
+                                        <div id="profile-icon"
+                                            style="width: 100%; height: 100%; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #ccc;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <label for="profile-image"
+                                            style="position: absolute; bottom: 0; right: 0; background: var(--primary-color); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                                            <i class="fas fa-camera" style="font-size: 0.8rem;"></i>
+                                        </label>
+                                        <input type="file" id="profile-image" accept="image/*" style="display: none;">
+                                    </div>
+                                    <div>
+                                        <h3 style="margin-bottom: 0.25rem;">Profile Photo</h3>
+                                        <p style="font-size: 0.9rem; color: #666;">Allowed *.jpeg, *.jpg, *.png, *.gif
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <form id="settings-form" class="auth-form">
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label for="first-name">First Name</label>
+                                            <input type="text" id="first-name" value="John" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="last-name">Last Name</label>
+                                            <input type="text" id="last-name" value="Doe" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" value="john.doe@example.com" readonly
+                                            style="background-color: #f9f9f9; cursor: not-allowed;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" value="+234 800 123 4567" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="password">New Password (leave blank to keep current)</label>
+                                        <input type="password" id="password" placeholder="********">
+                                    </div>
+                                    <button type="submit" class="btn">Save Changes</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Addresses Tab -->
+                        <div id="addresses" class="tab-content">
+                            <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">My Addresses</h2>
+
+                            <div
+                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                                <!-- Address cards will be dynamically loaded here -->
+                            </div>
+
+                            <h3 style="margin-bottom: 1rem;">Add New Address</h3>
+                            <div class="auth-container"
+                                style="margin: 0; max-width: 100%; box-shadow: none; padding: 0;">
+                                <form id="address-form" class="auth-form">
+                                    <div class="form-group">
+                                        <label for="addr-title">Address Title (e.g. Home, Office)</label>
+                                        <input type="text" id="addr-title" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="addr-street">Street Address</label>
+                                        <input type="text" id="addr-street" required>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label for="addr-state">State</label>
+                                            <select id="addr-state" required>
+                                                <option value="">Select State</option>
+                                                <option value="Abia">Abia</option>
+                                                <option value="Adamawa">Adamawa</option>
+                                                <option value="Akwa Ibom">Akwa Ibom</option>
+                                                <option value="Anambra">Anambra</option>
+                                                <option value="Bauchi">Bauchi</option>
+                                                <option value="Bayelsa">Bayelsa</option>
+                                                <option value="Benue">Benue</option>
+                                                <option value="Borno">Borno</option>
+                                                <option value="Cross River">Cross River</option>
+                                                <option value="Delta">Delta</option>
+                                                <option value="Ebonyi">Ebonyi</option>
+                                                <option value="Edo">Edo</option>
+                                                <option value="Ekiti">Ekiti</option>
+                                                <option value="Enugu">Enugu</option>
+                                                <option value="FCT" selected>FCT</option>
+                                                <option value="Gombe">Gombe</option>
+                                                <option value="Imo">Imo</option>
+                                                <option value="Jigawa">Jigawa</option>
+                                                <option value="Kaduna">Kaduna</option>
+                                                <option value="Kano">Kano</option>
+                                                <option value="Katsina">Katsina</option>
+                                                <option value="Kebbi">Kebbi</option>
+                                                <option value="Kogi">Kogi</option>
+                                                <option value="Kwara">Kwara</option>
+                                                <option value="Lagos">Lagos</option>
+                                                <option value="Nasarawa">Nasarawa</option>
+                                                <option value="Niger">Niger</option>
+                                                <option value="Ogun">Ogun</option>
+                                                <option value="Ondo">Ondo</option>
+                                                <option value="Osun">Osun</option>
+                                                <option value="Oyo">Oyo</option>
+                                                <option value="Plateau">Plateau</option>
+                                                <option value="Rivers">Rivers</option>
+                                                <option value="Sokoto">Sokoto</option>
+                                                <option value="Taraba">Taraba</option>
+                                                <option value="Yobe">Yobe</option>
+                                                <option value="Zamfara">Zamfara</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="addr-city">City</label>
+                                            <select id="addr-city" required>
+                                                <option value="">Select City</option>
+                                                <option value="Aba">Aba</option>
+                                                <option value="Abeokuta">Abeokuta</option>
+                                                <option value="Abuja" selected>Abuja</option>
+                                                <option value="Ado-Ekiti">Ado-Ekiti</option>
+                                                <option value="Akure">Akure</option>
+                                                <option value="Asaba">Asaba</option>
+                                                <option value="Awka">Awka</option>
+                                                <option value="Bauchi">Bauchi</option>
+                                                <option value="Benin City">Benin City</option>
+                                                <option value="Calabar">Calabar</option>
+                                                <option value="Enugu">Enugu</option>
+                                                <option value="Gombe">Gombe</option>
+                                                <option value="Gusau">Gusau</option>
+                                                <option value="Ibadan">Ibadan</option>
+                                                <option value="Ilorin">Ilorin</option>
+                                                <option value="Jos">Jos</option>
+                                                <option value="Kaduna">Kaduna</option>
+                                                <option value="Kano">Kano</option>
+                                                <option value="Katsina">Katsina</option>
+                                                <option value="Kuje">Kuje</option>
+                                                <option value="Lagos">Lagos</option>
+                                                <option value="Lokoja">Lokoja</option>
+                                                <option value="Maiduguri">Maiduguri</option>
+                                                <option value="Makurdi">Makurdi</option>
+                                                <option value="Minna">Minna</option>
+                                                <option value="Owerri">Owerri</option>
+                                                <option value="Port Harcourt">Port Harcourt</option>
+                                                <option value="Sokoto">Sokoto</option>
+                                                <option value="Suleja">Suleja</option>
+                                                <option value="Umuahia">Umuahia</option>
+                                                <option value="Uyo">Uyo</option>
+                                                <option value="Warri">Warri</option>
+                                                <option value="Wuse">Wuse</option>
+                                                <option value="Yenagoa">Yenagoa</option>
+                                                <option value="Yola">Yola</option>
+                                                <option value="Zaria">Zaria</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn">Add Address</button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <div class="footer-content">
+                    <div class="footer-col">
+                        <h3>Dawaki Poultry</h3>
+                        <p>Providing healthy and affordable chicken products to Nigerian families.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="products.html">Shop</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Contact Us</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +234 8059063694</li>
+                            <li><i class="fas fa-envelope"></i> msinyass@gmail.com</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Suleja,Abuja, Nigeria</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Dawaki Poultry & Foods. All Rights Reserved.
+                </div>
+            </footer>
+
+            <script src="js/db.js"></script>
+            <script src="js/main.js"></script>
+            <script src="js/dashboard.js"></script>
+            <script>
+                function logout() {
+                    alert("Logging out...");
+                    // In a real app, clear session/tokens here
+                }
+            </script>
+</body>
+
+</html>
